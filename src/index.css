@@ -1,0 +1,143 @@
+/* ====== Base Styles ====== */
+:root {
+  --bg-color: #f9f9f9;
+  --card-bg: #fff;
+  --primary: #007bff;
+  --danger: #d11;
+  --text: #333;
+  --muted: #999;
+  --border-radius: 12px;
+  --shadow: 0 4px 12px rgba(0,0,0,.1);
+  --transition: 0.25s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-color);
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  margin: 0;
+  color: var(--text);
+}
+
+/* ====== App Container ====== */
+.app {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  width: 400px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ====== Input ====== */
+.todo-input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+  transition: border var(--transition), box-shadow var(--transition);
+}
+
+.todo-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+/* ====== List ====== */
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-item {
+  font-family: sans-serif;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.2rem;
+  border-bottom: 1px solid #eee;
+  transition: background var(--transition);
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-item:hover {
+  background: #fafafa;
+}
+
+.todo-item span {
+  flex: 1;
+  cursor: pointer;
+  transition: color var(--transition), text-decoration var(--transition);
+}
+
+.todo-item span.completed {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.todo-item button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--danger);
+  font-size: 1.1rem;
+  padding: 0.2rem;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.todo-item button:hover {
+  color: #a00;
+  transform: scale(1.1);
+}
+
+/* ====== Footer ====== */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.2rem;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ====== Filters ====== */
+.filters {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.filters button {
+  background: transparent;
+  border: 1px solid #ccc;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all var(--transition);
+}
+
+.filters button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.filters .active {
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+}
